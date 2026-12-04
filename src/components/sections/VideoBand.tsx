@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "../Button";
 
-// Stock B-roll stand-ins. Replace with Nicholas's before/after footage (keep the poster frames in sync).
+// Stock B-roll stand-ins. Replace with Nikolas's before/after footage (keep the poster frames in sync).
 const clips = [
   { src: "/videos/bright-room.mp4", poster: "/videos/bright-room.jpg" },
   { src: "/videos/organized-closet.mp4", poster: "/videos/organized-closet.jpg" },
@@ -66,7 +66,7 @@ export function VideoBand() {
           </h2>
           <span aria-hidden className="mx-auto mt-5 block h-px w-14 bg-gold" />
           <p className="mt-5 text-muted">
-            Book a complimentary assessment and talk through your space with Nicholas.
+            Book a complimentary assessment and talk through your space with Nikolas.
           </p>
           <div className="mt-6"><Button href="/book">Book a complimentary assessment</Button></div>
           <div className="mt-6 flex justify-center gap-2" role="group" aria-label="Choose clip">

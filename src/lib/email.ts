@@ -12,7 +12,7 @@ const esc = (s: string) =>
 
 type Mail = { to: string; subject: string; html: string; replyTo?: string };
 
-/** Gmail (from Nicholas's account) first; Resend only if Google isn't set up or Gmail fails. */
+/** Gmail (from Nikolas's account) first; Resend only if Google isn't set up or Gmail fails. */
 async function send(args: Mail) {
   let gmailError: unknown = null;
   try {
@@ -81,7 +81,7 @@ export async function sendClientConfirmation(a: {
         googleCalendarUrl(a.startsAt, a.endsAt, a.meetUrl),
         "Add to Google Calendar",
       )}</p><p style="color:#6b655c;font-size:13px;word-break:break-all">${esc(a.meetUrl)}</p>`
-    : `<p>Nicholas will email you the video call link shortly.</p>`;
+    : `<p>Nikolas will email you the video call link shortly.</p>`;
   await send({
     to: a.to,
     subject: `${a.rescheduled ? "Rescheduled: your" : "Your"} complimentary assessment: ${when(a.startsAt)}`,
@@ -91,7 +91,7 @@ export async function sendClientConfirmation(a: {
       <p style="margin:0;color:#6b655c">${esc(CAL_TITLE)} (30-minute video call, complimentary)</p>
       <p style="font-size:18px;margin:20px 0 0"><strong>${esc(when(a.startsAt))}</strong></p>
       ${call}
-      <p style="color:#6b655c;font-size:14px;margin-top:24px">On the call, tell Nicholas about your project and he will help determine the next steps. No payment is needed.
+      <p style="color:#6b655c;font-size:14px;margin-top:24px">On the call, tell Nikolas about your project and he will help determine the next steps. No payment is needed.
       Need to change the time? <a href="${esc(manageUrl(a.consultationId))}" style="color:#9a6a2f">Reschedule or cancel here</a>, or just reply to this email.</p>`),
   });
 }
@@ -137,7 +137,7 @@ export async function sendClientReminder(a: {
         googleCalendarUrl(a.startsAt, a.endsAt, a.meetUrl),
         "Add to Google Calendar",
       )}</p><p style="color:#6b655c;font-size:13px;word-break:break-all">${esc(a.meetUrl)}</p>`
-    : `<p>Nicholas will email you the video call link before the call.</p>`;
+    : `<p>Nikolas will email you the video call link before the call.</p>`;
   await send({
     to: a.to,
     subject: `${a.soon ? "Starting soon" : "Reminder"}: your complimentary assessment, ${when(a.startsAt)}`,
@@ -147,7 +147,7 @@ export async function sendClientReminder(a: {
       <p style="margin:0;color:#6b655c">Your ${esc(CAL_TITLE)} ${a.soon ? "starts shortly" : "is coming up"}.</p>
       <p style="font-size:18px;margin:20px 0 0"><strong>${esc(when(a.startsAt))}</strong></p>
       ${call}
-      <p style="color:#6b655c;font-size:14px;margin-top:24px">Have the space or item you want help with handy so you can show Nicholas on camera.
+      <p style="color:#6b655c;font-size:14px;margin-top:24px">Have the space or item you want help with handy so you can show Nikolas on camera.
       Can't make it? <a href="${esc(manageUrl(a.consultationId))}" style="color:#9a6a2f">Pick a new time here</a>, or just reply to this email.</p>`),
   });
 }
@@ -169,11 +169,11 @@ export async function sendClientFollowUp(a: { to: string; name: string; consulta
     replyTo: process.env.NOTIFY_EMAIL || undefined,
     html: wrap(`
       <h1 style="font-size:24px;margin:24px 0 8px">Thank you, ${esc(a.name.split(" ")[0])}.</h1>
-      <p style="margin:0;color:#6b655c">It was a pleasure learning about your project. To move forward, please share a few details so Nicholas can prepare your personalized estimate.</p>
+      <p style="margin:0;color:#6b655c">It was a pleasure learning about your project. To move forward, please share a few details so Nikolas can prepare your personalized estimate.</p>
       <p style="margin:24px 0 8px">${button(projectFormUrl(a.consultationId), "Share your project details")}</p>
       <h2 style="font-size:18px;margin:28px 0 6px">How payment works</h2>
       <p style="margin:0;color:#6b655c;font-size:14px">Your estimate is based on the scope of the project and agreed before work begins. A $80 booking deposit holds your date and is applied to your final bill. We accept Zelle, Venmo and Apple Pay.</p>
-      ${pay.length ? `<p style="margin:12px 0 0;font-size:14px">${pay.join("<br>")}</p>` : `<p style="margin:12px 0 0;color:#6b655c;font-size:14px">Nicholas will send payment details with your estimate.</p>`}
+      ${pay.length ? `<p style="margin:12px 0 0;font-size:14px">${pay.join("<br>")}</p>` : `<p style="margin:12px 0 0;color:#6b655c;font-size:14px">Nikolas will send payment details with your estimate.</p>`}
       <p style="color:#6b655c;font-size:14px;margin-top:24px">Questions? Just reply to this email.</p>`),
   });
 }
@@ -212,7 +212,7 @@ export type OwnerAction = "done" | "noshow" | "skip";
 const ownerUrl = (id: string, action: OwnerAction) =>
   `${SITE}/owner/${id}?a=${action}&t=${signLink(id, "owner")}`;
 
-/** Asks Nicholas how the call went. His answer drives what the client is emailed next. */
+/** Asks Nikolas how the call went. His answer drives what the client is emailed next. */
 export async function sendOwnerConsultCheck(a: {
   consultationId: string;
   name: string;
@@ -238,7 +238,7 @@ export async function sendOwnerConsultCheck(a: {
   });
 }
 
-/** Tells Nicholas a client changed or cancelled, so he can follow up personally. */
+/** Tells Nikolas a client changed or cancelled, so he can follow up personally. */
 export async function sendOwnerChange(a: {
   kind: "rescheduled" | "cancelled";
   name: string;
@@ -275,15 +275,15 @@ export async function sendClientCancelled(a: { to: string; name: string }) {
   });
 }
 
-/** Sent when Nicholas marks a no-show (and again as a nudge): makes rebooking one tap. */
+/** Sent when Nikolas marks a no-show (and again as a nudge): makes rebooking one tap. */
 export async function sendClientMissed(a: { to: string; name: string; consultationId: string; nudge?: boolean }) {
   await send({
     to: a.to,
-    subject: a.nudge ? "Still want to meet with Nicholas?" : "We missed you: pick a new time",
+    subject: a.nudge ? "Still want to meet with Nikolas?" : "We missed you: pick a new time",
     replyTo: process.env.NOTIFY_EMAIL || undefined,
     html: wrap(`
       <h1 style="font-size:24px;margin:24px 0 8px">${a.nudge ? "Still thinking it over?" : "We missed you"}, ${esc(a.name.split(" ")[0])}.</h1>
-      <p style="margin:0;color:#6b655c">${a.nudge ? "Nicholas would still be glad to look at your project." : "Things come up. Nicholas wasn't able to connect with you on your call."} Pick a new time that works, no charge.</p>
+      <p style="margin:0;color:#6b655c">${a.nudge ? "Nikolas would still be glad to look at your project." : "Things come up. Nikolas wasn't able to connect with you on your call."} Pick a new time that works, no charge.</p>
       <p style="margin:24px 0 8px">${button(manageUrl(a.consultationId), "Choose a new time")}</p>
       <p style="color:#6b655c;font-size:14px;margin-top:24px">Prefer to talk? Just reply to this email.</p>`),
   });
@@ -297,7 +297,7 @@ export async function sendClientProjectNudge(a: { to: string; name: string; cons
     replyTo: process.env.NOTIFY_EMAIL || undefined,
     html: wrap(`
       <h1 style="font-size:24px;margin:24px 0 8px">Ready when you are, ${esc(a.name.split(" ")[0])}.</h1>
-      <p style="margin:0;color:#6b655c">Share a few project details and Nicholas will prepare your personalized estimate.</p>
+      <p style="margin:0;color:#6b655c">Share a few project details and Nikolas will prepare your personalized estimate.</p>
       <p style="margin:24px 0 8px">${button(projectFormUrl(a.consultationId), "Share your project details")}</p>
       <p style="color:#6b655c;font-size:14px;margin-top:24px">Questions? Just reply to this email.</p>`),
   });

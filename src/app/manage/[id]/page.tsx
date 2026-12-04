@@ -22,7 +22,7 @@ async function ManageBody({
 
   return !c ? (
     <p className="mt-6 rounded-xl border border-line bg-cream p-6 text-muted">
-      This link isn&apos;t valid. Please reply to your email and Nicholas will help.
+      This link isn&apos;t valid. Please reply to your email and Nikolas will help.
     </p>
   ) : !editable ? (
     <p className="mt-6 rounded-xl border border-line bg-cream p-6 text-muted">

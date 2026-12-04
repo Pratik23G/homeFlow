@@ -9,7 +9,7 @@ export function Explore() {
         <SectionHeading
           eyebrow="Explore a room"
           title="See where the details go"
-          intro="Tap or hover the dots to see the kind of work Nicholas does in each space."
+          intro="Tap or hover the dots to see the kind of work Nikolas does in each space."
         />
       </Reveal>
       <HeroShowcase />

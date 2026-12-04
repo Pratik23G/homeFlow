@@ -5,9 +5,9 @@ import {
 } from "@/lib/email";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
-/** Ask Nicholas how the call went this long after it was due to end. */
+/** Ask Nikolas how the call went this long after it was due to end. */
 const PROMPT_DELAY_MIN = 30;
-/** If Nicholas hasn't answered, ask once more after this long. */
+/** If Nikolas hasn't answered, ask once more after this long. */
 const OWNER_NUDGE_HOURS = 24;
 /** Nudge a client who hasn't acted (project form / rebooking) after this long. */
 const CLIENT_NUDGE_DAYS = 2;
@@ -23,11 +23,11 @@ const SELECT = "id,starts_at,clients(name,email,phone)";
 
 /**
  * After-call workflow. Safe to call often (every 15 min is ideal); each step claims a stamp column first.
- *  1. Consult ended -> email Nicholas "how did it go?" (buttons: we met / no-show / skip).
- *  2. Nicholas hasn't answered after 24h -> ask once more.
+ *  1. Consult ended -> email Nikolas "how did it go?" (buttons: we met / no-show / skip).
+ *  2. Nikolas hasn't answered after 24h -> ask once more.
  *  3. Client met but never sent project details -> one gentle nudge.
  *  4. No-show client never rebooked -> one gentle nudge.
- * The client's own emails (project form, "we missed you") are sent when Nicholas answers, see /owner/[id].
+ * The client's own emails (project form, "we missed you") are sent when Nikolas answers, see /owner/[id].
  * Run by hand: curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/followups
  */
 export async function GET(request: Request) {
@@ -63,7 +63,7 @@ export async function GET(request: Request) {
     }
   }
 
-  // 1 + 2. Ask Nicholas.
+  // 1 + 2. Ask Nikolas.
   const [prompt, nudge] = await Promise.all([
     db
       .from("consultations")

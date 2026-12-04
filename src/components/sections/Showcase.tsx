@@ -21,7 +21,7 @@ export function Showcase() {
         <Reveal>
           <SectionHeading
             eyebrow="Selected work"
-            title="A closer look at Nicholas's work"
+            title="A closer look at Nikolas's work"
             intro="A selection of recent HomeFlow projects. Swipe or use the arrows."
             center
           />

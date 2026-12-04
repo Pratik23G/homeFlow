@@ -24,7 +24,7 @@ export function Hero() {
           </h1>
           <p style={{ animationDelay: "80ms" }} className="animate-rise mt-6 text-lg text-muted lg:text-charcoal/75">
             Mounting, lighting, cable concealment, shelving and everyday repairs for homes across San Francisco and the
-            Peninsula. Nicholas takes care of the finishing details that make a home work better.
+            Peninsula. Nikolas takes care of the finishing details that make a home work better.
           </p>
           <div style={{ animationDelay: "160ms" }} className="animate-rise mt-8">
             <Button href="/book">Book a complimentary assessment</Button>

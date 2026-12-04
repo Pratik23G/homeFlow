@@ -16,8 +16,8 @@ export function About() {
       <div className="relative mx-auto w-full max-w-md pb-10 pr-8 lg:max-w-none">
         <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-line">
           <Image
-            src="/images/NickProfile/nick-portrait.jpeg"
-            alt="Nicholas, founder of HomeFlow"
+            src="/images/NickProfile/newImgProfile.png"
+            alt="Nikolas, founder of HomeFlow"
             fill
             sizes="(min-width: 1024px) 480px, 90vw"
             className="object-cover object-top"
@@ -25,8 +25,8 @@ export function About() {
         </div>
         <div className="absolute bottom-0 right-0 aspect-square w-2/5 overflow-hidden rounded-full border-4 border-paper">
           <Image
-            src="/images/NickProfile/nick-coffee.jpeg"
-            alt="Nicholas enjoying a coffee"
+            src="/images/NickProfile/van-circle.jpeg"
+            alt="The HomeFlow van"
             fill
             sizes="200px"
             className="object-cover"
@@ -43,7 +43,7 @@ export function About() {
         <p className="mt-3 text-muted">
           My work comes down to precision and practical solutions. The smallest details make the biggest difference.
         </p>
-        <p className="mt-3 text-sm font-medium">Nicholas, founder</p>
+        <p className="mt-3 text-sm font-medium">Nikolas, founder</p>
         <h3 className="mt-10 font-serif text-2xl font-medium">What guides the work</h3>
         <dl className="mt-4 divide-y divide-line border-y border-line text-sm">
           {values.map(([k, v]) => (

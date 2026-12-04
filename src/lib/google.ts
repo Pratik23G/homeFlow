@@ -133,7 +133,7 @@ const encodeHeader = (s: string) => (/^[\x20-\x7e]*$/.test(s) ? s : `=?UTF-8?B?$
 const stripCrlf = (s: string) => s.replace(/[\r\n]+/g, " ");
 
 /**
- * Send an HTML email from Nicholas's Gmail through the Gmail API.
+ * Send an HTML email from Nikolas's Gmail through the Gmail API.
  * Needs the gmail.send scope on GOOGLE_REFRESH_TOKEN (see docs/google-setup.md).
  * Returns false when Google isn't configured, so callers can fall back.
  */
@@ -141,7 +141,7 @@ export async function sendGmail(args: { to: string; subject: string; html: strin
   const env = googleEnv();
   if (!env) return false;
   const token = await accessToken(env);
-  // Optional, e.g. "HomeFlow <you@gmail.com>" (must be Nicholas's address or a Gmail alias).
+  // Optional, e.g. "HomeFlow <you@gmail.com>" (must be Nikolas's address or a Gmail alias).
   // Unset: Gmail uses the account's own name and address.
   const from = process.env.GMAIL_FROM?.trim();
   const fromHeader = from?.match(/^(.*?)\s*<([^>]+)>$/);
@@ -168,7 +168,7 @@ export async function sendGmail(args: { to: string; subject: string; html: strin
   return true;
 }
 
-/** Busy periods on Nicholas's Google Calendar, so personal events block slots. */
+/** Busy periods on Nikolas's Google Calendar, so personal events block slots. */
 export async function getGoogleBusy(fromIso: string, toIso: string): Promise<{ s: number; e: number }[]> {
   const env = googleEnv();
   if (!env) return [];

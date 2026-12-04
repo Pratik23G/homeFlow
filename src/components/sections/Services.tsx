@@ -19,7 +19,7 @@ export function Services() {
         <Reveal>
           <SectionHeading
             eyebrow="Services"
-            title="What Nicholas takes care of"
+            title="What Nikolas takes care of"
             intro="From hanging a mirror to servicing an espresso machine, six kinds of work that keep a home running well."
             center
           />
@@ -40,7 +40,7 @@ export function Services() {
         </div>
         <div className="mx-auto mt-16 max-w-xl text-center">
           <p className="font-serif text-2xl font-medium">Have a project in mind?</p>
-          <p className="mt-2 text-muted">Tell Nicholas what you need and he will help you work out the next steps.</p>
+          <p className="mt-2 text-muted">Tell Nikolas what you need and he will help you work out the next steps.</p>
           <div className="mt-6"><Button href="/book">Book a complimentary assessment</Button></div>
         </div>
       </div>

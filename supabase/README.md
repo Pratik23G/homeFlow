@@ -13,9 +13,9 @@ npx supabase link --project-ref <your-project-ref>
 npx supabase db push
 ```
 
-## Make Nicholas an admin
+## Make Nikolas an admin
 
-1. Auth → Users → add Nicholas's user (email + password).
+1. Auth → Users → add Nikolas's user (email + password).
 2. SQL Editor:
 ```sql
 insert into admin_users (user_id) values ('<nick-user-uuid>');
