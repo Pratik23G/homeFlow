@@ -16,7 +16,7 @@ export function ProjectForm({ consultationId }: { consultationId: string }) {
       <div className="rounded-xl border border-gold bg-cream p-8 text-center">
         <h2 className="font-serif text-3xl font-medium">Thank you</h2>
         <p className="mt-2 text-muted">
-          Your project details are in. Nicholas will review them and send your personalized estimate soon.
+          Your project details are in. Nikolas will review them and send your personalized estimate soon.
         </p>
       </div>
     );

@@ -34,7 +34,7 @@ export async function rescheduleConsult(input: { id: string; token: string; date
         starts_at: slot.startsAt,
         ends_at: slot.endsAt,
         status: "scheduled",
-        // New time = fresh lifecycle: reminders, Nicholas's check-in and follow-ups all start over.
+        // New time = fresh lifecycle: reminders, Nikolas's check-in and follow-ups all start over.
         reminder_sent_at: null,
         reminder_soon_sent_at: null,
         owner_prompt_sent_at: null,

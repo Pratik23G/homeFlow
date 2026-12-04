@@ -57,7 +57,7 @@ export async function createConsultation(input: ConsultInput): Promise<ConsultRe
   if (!phone || phone.replace(/\D/g, "").length < 10 || phone.length > 30)
     return fail("invalid", "Please enter a valid phone number.");
   if (!description || description.length > 2000)
-    return fail("invalid", "Please tell Nicholas what you want fixed (up to 2000 characters).");
+    return fail("invalid", "Please tell Nikolas what you want fixed (up to 2000 characters).");
   if (!Array.isArray(input.photos) || input.photos.length > MAX_PHOTOS)
     return fail("invalid", `You can add up to ${MAX_PHOTOS} photos.`);
   for (const p of input.photos) {

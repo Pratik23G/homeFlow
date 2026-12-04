@@ -134,7 +134,7 @@ function BookingFormInner({ today }: { today: Date }) {
           Your free consult is booked for {fmtSlotDay(done.startsAt)} at {fmtSlot(done.startsAt)} Pacific.
           {done.meetUrl
             ? " Save the link below or add it to your calendar. Google also emails you an invite."
-            : " Nicholas will email you the video call link shortly."}
+            : " Nikolas will email you the video call link shortly."}
         </p>
         {done.meetUrl && (
           <a href={done.meetUrl} className="mt-4 inline-block break-all text-gold-dark underline">
@@ -160,7 +160,7 @@ function BookingFormInner({ today }: { today: Date }) {
         </div>
         {done.photosFailed && (
           <p className="mt-3 text-sm text-gold-dark">
-            Some photos did not upload. You can show them to Nicholas on the call or reply to his email with them.
+            Some photos did not upload. You can show them to Nikolas on the call or reply to his email with them.
           </p>
         )}
       </div>

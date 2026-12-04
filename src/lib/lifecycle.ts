@@ -27,7 +27,7 @@ export async function loadConsult(id: string): Promise<ConsultRow | null> {
 }
 
 /**
- * Nicholas's answer after a call. Only a still-'scheduled' consult can be marked, and the status
+ * Nikolas's answer after a call. Only a still-'scheduled' consult can be marked, and the status
  * change is the claim, so a double click (or a second device) can't email the client twice.
  */
 export async function ownerMark(id: string, action: OwnerAction): Promise<{ ok: boolean }> {
@@ -52,7 +52,7 @@ export async function ownerMark(id: string, action: OwnerAction): Promise<{ ok: 
     if (action === "noshow") await sendClientMissed({ to: c.clients.email, name: c.clients.name, consultationId: id });
   } catch (e) {
     console.error("Owner action email failed", id, action, e);
-    // Undo, so Nicholas can tap again once email works.
+    // Undo, so Nikolas can tap again once email works.
     await db
       .from("consultations")
       .update({ status: "scheduled", followup_sent_at: null, missed_sent_at: null, nudge_sent_at: null })
